@@ -12,105 +12,17 @@
         | Portfolio
     </title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f8fafc;
-            color: #111827;
-            line-height: 1.7;
-        }
-
-        .container {
-            width: min(1100px, 90%);
-            margin: auto;
-            padding: 50px 0;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 30px;
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        h1 {
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
-
-        .description {
-            color: #64748b;
-            margin: 20px 0;
-            white-space: pre-line;
-        }
-
-        .main-image {
-            width: 100%;
-            max-height: 550px;
-            object-fit: cover;
-            border-radius: 15px;
-            margin: 25px 0;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin: 25px 0;
-        }
-
-        .gallery img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .technologies {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 15px 0 30px;
-        }
-
-        .technology {
-            background: #dbeafe;
-            color: #1d4ed8;
-            padding: 7px 14px;
-            border-radius: 20px;
-        }
-
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-        }
-
-        .btn.secondary {
-            background: #111827;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/portfolio.css') }}">
 </head>
 
 <body>
 
-<div class="container">
+<script>
+    if (localStorage.getItem('portfolio-theme') === 'dark') document.body.classList.add('dark-mode');
+</script>
+
+<div class="container project-page">
 
     <a href="{{ url('/') }}#projects" class="back">
         ← {{ app()->getLocale() === 'ar' ? 'العودة للمشاريع' : 'Back to Projects' }}
@@ -120,11 +32,9 @@
         {{ app()->getLocale() === 'ar' ? $project->title_ar : $project->title_en }}
     </h1>
 
-    <p class="description">
-        {{ app()->getLocale() === 'ar'
+    <p class="description">{{ app()->getLocale() === 'ar'
             ? $project->short_description_ar
-            : $project->short_description_en }}
-    </p>
+            : $project->short_description_en }}</p>
 
     @if($project->featured_image)
         <img
@@ -138,11 +48,9 @@
         {{ app()->getLocale() === 'ar' ? 'عن المشروع' : 'About the Project' }}
     </h2>
 
-    <p class="description">
-        {{ app()->getLocale() === 'ar'
+    <p class="description">{{ app()->getLocale() === 'ar'
             ? ($project->description_ar ?: $project->short_description_ar)
-            : ($project->description_en ?: $project->short_description_en) }}
-    </p>
+            : ($project->description_en ?: $project->short_description_en) }}</p>
 
     <h2>
         {{ app()->getLocale() === 'ar' ? 'التقنيات المستخدمة' : 'Technologies Used' }}
